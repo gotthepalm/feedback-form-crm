@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Service {
+  id        String   @id @db.VarChar(64)
+  name      String   @db.VarChar(120)
+  leads     Lead[]
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("services")
+}
+
+model Lead {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(120)
+  phone     String   @db.VarChar(32)
+  email     String   @db.VarChar(254)
+  comment   String?  @db.Text
+  serviceId String   @map("service_id") @db.VarChar(64)
+  service   Service  @relation(fields: [serviceId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([createdAt], map: "idx_leads_created_at")
+  @@index([serviceId], map: "idx_leads_service_id")
+  @@map("leads")
+}
