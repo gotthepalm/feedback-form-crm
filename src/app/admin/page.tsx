@@ -40,8 +40,8 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
 
         <div className="overflow-hidden rounded-lg bg-white shadow-soft">
           <div className="overflow-x-auto">
-            <table className="min-w-[980px] w-full border-collapse text-left text-sm">
-              <thead className="bg-slate-100 text-xs uppercase tracking-normal text-slate-600">
+            <table className="w-full border-collapse text-left text-sm sm:min-w-[980px]">
+              <thead className="hidden bg-slate-100 text-xs uppercase tracking-normal text-slate-600 sm:table-header-group">
                 <tr>
                   <th className="px-4 py-3 font-semibold">ID</th>
                   <th className="px-4 py-3 font-semibold">Имя</th>
@@ -52,21 +52,21 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
                   <th className="px-4 py-3 font-semibold">Дата создания</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="grid gap-3 p-3 sm:table-row-group sm:divide-y sm:divide-slate-100 sm:p-0">
                 {leads.map((lead) => (
-                  <tr key={lead.id} className="align-top hover:bg-slate-50">
-                    <td className="max-w-40 break-all px-4 py-4 font-mono text-xs text-slate-600">{lead.id}</td>
-                    <td className="px-4 py-4 font-medium text-ink">{lead.name}</td>
-                    <td className="px-4 py-4 text-slate-700">{lead.phone}</td>
-                    <td className="px-4 py-4 text-slate-700">{lead.email}</td>
-                    <td className="px-4 py-4 text-slate-700">{lead.service.name}</td>
-                    <td className="max-w-sm whitespace-pre-wrap px-4 py-4 text-slate-700">{lead.comment ?? "Нет комментария"}</td>
-                    <td className="px-4 py-4 text-slate-700">{formatDate(lead.createdAt)}</td>
+                  <tr key={lead.id} className="grid gap-3 rounded-md border border-slate-200 p-4 align-top hover:bg-slate-50 sm:table-row sm:border-0 sm:p-0">
+                    <td data-label="ID" className="grid min-w-0 grid-cols-[6.5rem_minmax(0,1fr)] gap-3 break-all font-mono text-xs text-slate-600 before:font-sans before:font-semibold before:text-slate-500 before:content-[attr(data-label)] sm:table-cell sm:max-w-40 sm:px-4 sm:py-4 sm:before:content-none">{lead.id}</td>
+                    <td data-label="Имя" className="grid min-w-0 grid-cols-[6.5rem_minmax(0,1fr)] gap-3 font-medium text-ink before:font-semibold before:text-slate-500 before:content-[attr(data-label)] sm:table-cell sm:px-4 sm:py-4 sm:before:content-none">{lead.name}</td>
+                    <td data-label="Телефон" className="grid min-w-0 grid-cols-[6.5rem_minmax(0,1fr)] gap-3 text-slate-700 before:font-semibold before:text-slate-500 before:content-[attr(data-label)] sm:table-cell sm:px-4 sm:py-4 sm:before:content-none">{lead.phone}</td>
+                    <td data-label="Email" className="grid min-w-0 grid-cols-[6.5rem_minmax(0,1fr)] gap-3 break-all text-slate-700 before:font-semibold before:text-slate-500 before:content-[attr(data-label)] sm:table-cell sm:px-4 sm:py-4 sm:before:content-none">{lead.email}</td>
+                    <td data-label="Тип услуги" className="grid min-w-0 grid-cols-[6.5rem_minmax(0,1fr)] gap-3 text-slate-700 before:font-semibold before:text-slate-500 before:content-[attr(data-label)] sm:table-cell sm:px-4 sm:py-4 sm:before:content-none">{lead.service.name}</td>
+                    <td data-label="Комментарий" className="grid min-w-0 grid-cols-[6.5rem_minmax(0,1fr)] gap-3 whitespace-pre-wrap text-slate-700 before:font-semibold before:text-slate-500 before:content-[attr(data-label)] sm:table-cell sm:max-w-sm sm:px-4 sm:py-4 sm:before:content-none">{lead.comment ?? "Нет комментария"}</td>
+                    <td data-label="Дата" className="grid min-w-0 grid-cols-[6.5rem_minmax(0,1fr)] gap-3 text-slate-700 before:font-semibold before:text-slate-500 before:content-[attr(data-label)] sm:table-cell sm:px-4 sm:py-4 sm:before:content-none">{formatDate(lead.createdAt)}</td>
                   </tr>
                 ))}
                 {leads.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-10 text-center text-muted">
+                    <td colSpan={7} className="block px-4 py-10 text-center text-muted sm:table-cell">
                       Заявок пока нет.
                     </td>
                   </tr>
